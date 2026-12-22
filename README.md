@@ -36,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/code-warlord-dev/proton-mail-web/ma
 curl -fsSL https://raw.githubusercontent.com/code-warlord-dev/noctalia-proton-mail/main/install.sh | bash
 ```
 
-Можно задать версию: `VERSION=v0.2.0 curl ... | bash`.
+Можно задать версию: `curl ... | VERSION=v0.2.1 bash`.
 
 Для разработки можно оставить симлинк:
 
