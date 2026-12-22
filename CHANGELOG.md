@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.2.0 — 2026-12-22
+
+### Added
+- состояния `auth_required` и `service_unavailable` в сервисе, панели и виджете;
+- переводы новых состояний (ru/en);
+- RFC-001 по интеграции с фоновым Proton Mail Runtime;
+- установка одной строкой через `install.sh`, CI и бейджи в README.
+
+### Fixed
+- путь к snapshot учитывает `XDG_DATA_HOME` (fallback `~/.local/share`).

@@ -1,5 +1,9 @@
 # Proton Mail для Noctalia
 
+[![Version](https://img.shields.io/github/v/release/code-warlord-dev/noctalia-proton-mail?label=version)](https://github.com/code-warlord-dev/noctalia-proton-mail/releases)
+[![CI](https://github.com/code-warlord-dev/noctalia-proton-mail/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/code-warlord-dev/noctalia-proton-mail/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/code-warlord-dev/noctalia-proton-mail)](LICENSE)
+
 Виджет панели Noctalia и панель входящих для бесплатной Tauri-обёртки
 [`proton-mail-web`](../proton-mail-web). Плагин читает снимок входящих,
 который обёртка пишет в
@@ -12,11 +16,29 @@
 - **Открыть письмо** → `proton-mail-web --open-message <id> --conversation-id <cid>`;
 - **Обновить входящие** → `proton-mail-web --refresh-inbox`.
 
-Плагин и обёртка — отдельные проекты; обёртка должна быть установлена
-(`setup_proton_mail_web.sh` из репозитория `umbriel-settings`), а сам плагин
-подключён в конфигурации Noctalia.
+Плагин и обёртка — отдельные проекты; сначала установите
+[`proton-mail-web`](https://github.com/code-warlord-dev/proton-mail-web),
+затем плагин и включите его в конфигурации Noctalia.
 
 ## Установка
+
+Обёртка:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/code-warlord-dev/proton-mail-web/main/install.sh | bash
+```
+
+Плагин одной строкой (ставит файлы в
+`${XDG_DATA_HOME:-~/.local/share}/noctalia-plugins/proton-mail` и самой
+перезагружает плагин, если Noctalia запущена):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/code-warlord-dev/noctalia-proton-mail/main/install.sh | bash
+```
+
+Можно задать версию: `VERSION=v0.2.0 curl ... | bash`.
+
+Для разработки можно оставить симлинк:
 
 ```bash
 mkdir -p ~/.local/share/noctalia-plugins
@@ -55,3 +77,11 @@ noctalia msg config-reload
 
 - `binary` (по умолчанию `proton-mail-web`) — имя или путь к CLI обёртки;
 - `glyph` (по умолчанию `mail`) — глиф виджета панели.
+
+## История изменений
+
+См. [CHANGELOG.md](CHANGELOG.md).
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).
