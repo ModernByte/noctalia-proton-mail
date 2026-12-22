@@ -18,6 +18,8 @@
     "status_online": "На связи",
     "status_stale": "Данные устарели",
     "status_offline": "Приложение не запущено",
+    "status_auth_required": "Нужно войти в аккаунт",
+    "status_service_unavailable": "Служба недоступна",
     "status_missing": "Нет данных",
     "open_app": "Открыть Proton Mail",
     "callout_stale_title": "Данные могли устареть",
@@ -25,6 +27,8 @@
     "callout_stale_body_no_time": "Нажмите «Обновить», чтобы запросить свежие входящие.",
     "callout_auth_title": "Нужно войти в аккаунт",
     "callout_auth_body": "В приложении Proton Mail выполнен выход из аккаунта. Откройте его и войдите, чтобы снова видеть входящие.",
+    "callout_service_title": "Фоновый сервис Proton Mail не запущен",
+    "callout_service_body": "Запустите proton-mail-web --background или пользовательский сервис proton-mail-web.service, чтобы получать письма.",
     "callout_missing_title": "Proton Mail ещё не запускался",
     "callout_missing_body": "Запустите приложение один раз — после входа здесь появится список входящих.",
     "callout_offline_title": "Proton Mail не запущен",
@@ -34,7 +38,9 @@
     "unread": "Proton Mail: непрочитанных — {count}",
     "no_unread": "Proton Mail: новых писем нет",
     "missing": "Proton Mail: нет данных",
-    "offline": "Proton Mail не запущен"
+    "offline": "Proton Mail не запущен",
+    "auth_required": "Proton Mail: требуется вход",
+    "service_unavailable": "Proton Mail: служба недоступна"
   },
   "notify": {
     "launch_failed": "Не удалось запустить Proton Mail",

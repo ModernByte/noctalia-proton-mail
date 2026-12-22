@@ -12,6 +12,13 @@ if type(DATA_HOME) ~= "string" or DATA_HOME == "" then
 end
 
 local SNAPSHOT_PATH = DATA_HOME .. "/dev.modernbyte.protonmail/inbox.json"
+
+local RUNTIME_DIR = noctalia.getenv("XDG_RUNTIME_DIR")
+if type(RUNTIME_DIR) ~= "string" or RUNTIME_DIR == "" then
+  RUNTIME_DIR = "/tmp/proton-mail-" .. tostring(noctalia.getenv("USER") or "user")
+end
+local SOCKET_PATH = RUNTIME_DIR .. "/proton-mail/service.sock"
+
 local STALE_AFTER_MS = 180000
 local MAX_MESSAGES = 50
 
@@ -109,8 +116,18 @@ local function apply_snapshot(snapshot)
   return true
 end
 
+local function runtime_available()
+  return noctalia.fileExists(SOCKET_PATH)
+end
+
 local function compute_status()
+  if state.error == "auth" then
+    return "auth_required"
+  end
   if not state.connected then
+    if not runtime_available() then
+      return "service_unavailable"
+    end
     return "offline"
   end
   local age = now_ms() - state.updatedAt
@@ -152,7 +169,7 @@ local function refresh()
     last_signature = sig
     if sig == nil then
       apply_missing()
-      state.status = "missing"
+      state.status = runtime_available() and "missing" or "service_unavailable"
     else
       local snapshot = decode_file(SNAPSHOT_PATH)
       if apply_snapshot(snapshot) then
