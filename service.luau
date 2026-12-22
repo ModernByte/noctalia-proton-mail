@@ -261,6 +261,15 @@ local function handle_command(command)
   end
 end
 
+-- Не повторять команду, оставшуюся в state с прошлого запуска сервиса.
+local initial_command = noctalia.state.get(COMMAND_KEY)
+if type(initial_command) == "table" then
+  local initial_seq = tostring(initial_command.seq or "")
+  if initial_seq ~= "" then
+    last_command_seq = initial_seq
+  end
+end
+
 noctalia.state.watch(COMMAND_KEY, handle_command)
 
 function update()
