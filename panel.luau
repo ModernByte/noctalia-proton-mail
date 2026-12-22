@@ -1,5 +1,5 @@
 --!nonstrict
--- Proton Mail — панель входящих: список писем, прочтение, открытие и compose.
+-- Proton Mail — inbox panel: message list, mark as read, open, and compose.
 
 local snapshot = {
   status = "missing",

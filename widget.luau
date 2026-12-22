@@ -1,5 +1,5 @@
 --!nonstrict
--- Proton Mail — виджет панели: иконка, бейдж непрочитанных и статус.
+-- Proton Mail — bar widget: icon, unread badge, and status indicator.
 
 local PLUGIN_ID = "modernbyte/proton-mail"
 local snapshot = {

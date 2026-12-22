@@ -1,6 +1,6 @@
 --!nonstrict
--- Proton Mail — читает снимок входящих обёртки proton-mail-web и
--- выполняет действия через её CLI (--compose, --mark-read, --open-message).
+-- Proton Mail — reads the inbox snapshot written by proton-mail-web and
+-- executes actions through its CLI (--compose, --mark-read, --open-message).
 
 local PLUGIN_ID = "modernbyte/proton-mail"
 local STATE_KEY = "proton-mail:snapshot"
@@ -218,10 +218,10 @@ local function run_cli(args)
   end
 
   local argv = { binary }
-  -- setsid -f отвязывает GUI-приложение от сервиса плагина: если Proton Mail
-  -- ещё не запущен, команда не будет ждать его закрытия. Перенаправляем
-  -- stdio в /dev/null: после выхода setsid родительский процесс Noctalia
-  -- закрывает pipe, и дочерний GUI падал бы при записи в stderr.
+  -- setsid -f detaches the GUI application from the plugin service: if Proton
+  -- Mail is not running yet, the command will not wait for it to close. Redirect
+  -- stdio to /dev/null: after setsid exits, Noctalia closes the pipe and the
+  -- child GUI would crash when writing to stderr.
   if noctalia.commandExists("setsid") and noctalia.commandExists("sh") then
     argv = { "setsid", "-f", "sh", "-c", 'exec "$@" </dev/null >/dev/null 2>&1', "sh", binary }
   elseif noctalia.commandExists("setsid") then
@@ -288,7 +288,7 @@ local function handle_command(command)
   end
 end
 
--- Не повторять команду, оставшуюся в state с прошлого запуска сервиса.
+-- Do not repeat a command left in state from the previous service start.
 local initial_command = noctalia.state.get(COMMAND_KEY)
 if type(initial_command) == "table" then
   local initial_seq = tostring(initial_command.seq or "")

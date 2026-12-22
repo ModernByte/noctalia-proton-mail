@@ -1,12 +1,13 @@
 id = "modernbyte/proton-mail"
 name = "Proton Mail"
-version = "0.2.2"
+version = "0.2.3"
 plugin_api = 43
 author = "Modern Byte"
 license = "MIT"
 icon = "mail"
-description = "Входящие Proton Mail в панели Noctalia: просмотр писем, отметка о прочтении и создание нового письма."
-tags = ["bar", "panel", "service", "productivity", "utility", "email"]
+description = "Inbox widget and panel for Proton Mail: unread count, message list, mark as read, and compose."
+tags = ["bar", "panel", "service", "productivity", "utility"]
+dependencies = ["proton-mail-web", "setsid", "sh"]
 
 [[setting]]
 key = "binary"

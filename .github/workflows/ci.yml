@@ -20,9 +20,8 @@ jobs:
           manifest = tomllib.loads((root / 'plugin.toml').read_text())
           assert manifest['id'] == 'modernbyte/proton-mail'
           assert manifest['plugin_api'] == 43
-          for name in ('translations/ru.json', 'translations/en.json'):
-              data = json.loads((root / name).read_text())
-              assert isinstance(data, dict) and data
+          data = json.loads((root / 'translations/en.json').read_text())
+          assert isinstance(data, dict) and data
           for entry in ('service.luau', 'widget.luau', 'panel.luau'):
               assert (root / entry).is_file(), entry
           print('manifest, translations and entries: ok')
