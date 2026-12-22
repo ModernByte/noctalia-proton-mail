@@ -18,6 +18,8 @@
     "status_online": "Connected",
     "status_stale": "Data may be stale",
     "status_offline": "App not running",
+    "status_auth_required": "Sign-in required",
+    "status_service_unavailable": "Service unavailable",
     "status_missing": "No data",
     "open_app": "Open Proton Mail",
     "callout_stale_title": "Data may be stale",
@@ -25,6 +27,8 @@
     "callout_stale_body_no_time": "Press Refresh to request fresh inbox data.",
     "callout_auth_title": "Sign-in required",
     "callout_auth_body": "You were signed out in Proton Mail. Open the app and sign in to see your inbox again.",
+    "callout_service_title": "Proton Mail background service is not running",
+    "callout_service_body": "Start proton-mail-web --background or the proton-mail-web.service user service to receive mail.",
     "callout_missing_title": "Proton Mail has not run yet",
     "callout_missing_body": "Launch the app once — your inbox will appear here after sign-in.",
     "callout_offline_title": "Proton Mail is not running",
@@ -34,7 +38,9 @@
     "unread": "Proton Mail: {count} unread",
     "no_unread": "Proton Mail: no unread mail",
     "missing": "Proton Mail: no data",
-    "offline": "Proton Mail is not running"
+    "offline": "Proton Mail is not running",
+    "auth_required": "Proton Mail: sign-in required",
+    "service_unavailable": "Proton Mail: service unavailable"
   },
   "notify": {
     "launch_failed": "Could not launch Proton Mail",

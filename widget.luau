@@ -30,6 +30,12 @@ local function tooltip_text()
     end
     return noctalia.tr("widget.no_unread")
   end
+  if status == "auth_required" then
+    return noctalia.tr("widget.auth_required")
+  end
+  if status == "service_unavailable" then
+    return noctalia.tr("widget.service_unavailable")
+  end
   if status == "missing" then
     return noctalia.tr("widget.missing")
   end
@@ -66,8 +72,10 @@ local function render()
       }),
     }))
   elseif status ~= "online" then
-    local dot_color = status == "stale" and "warning" or "outline_variant"
-    if status == "missing" then
+    local dot_color = "outline_variant"
+    if status == "stale" or status == "auth_required" then
+      dot_color = "warning"
+    elseif status == "missing" or status == "service_unavailable" then
       dot_color = "error"
     end
     table.insert(children, ui.box({

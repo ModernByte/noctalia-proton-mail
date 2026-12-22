@@ -46,6 +46,12 @@ local function status_details()
   if status == "stale" then
     return noctalia.tr("panel.status_stale"), "warning"
   end
+  if status == "auth_required" then
+    return noctalia.tr("panel.status_auth_required"), "warning"
+  end
+  if status == "service_unavailable" then
+    return noctalia.tr("panel.status_service_unavailable"), "error"
+  end
   if status == "missing" then
     return noctalia.tr("panel.status_missing"), "error"
   end
@@ -228,10 +234,16 @@ local function callout()
     action_fn = function()
       send_command("refresh")
     end
-  elseif snapshot.error == "auth" then
+  elseif status == "auth_required" or snapshot.error == "auth" then
     tone = "warning"
     title = noctalia.tr("panel.callout_auth_title")
     body = noctalia.tr("panel.callout_auth_body")
+    action_text = noctalia.tr("panel.open_app")
+    action_fn = open_app
+  elseif status == "service_unavailable" then
+    tone = "error"
+    title = noctalia.tr("panel.callout_service_title")
+    body = noctalia.tr("panel.callout_service_body")
     action_text = noctalia.tr("panel.open_app")
     action_fn = open_app
   elseif status == "missing" then
