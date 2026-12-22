@@ -3,7 +3,8 @@
 Виджет панели Noctalia и панель входящих для бесплатной Tauri-обёртки
 [`proton-mail-web`](../proton-mail-web). Плагин читает снимок входящих,
 который обёртка пишет в
-`~/.local/share/dev.modernbyte.protonmail/inbox.json`, и выполняет действия
+`$XDG_DATA_HOME/dev.modernbyte.protonmail/inbox.json` (по умолчанию
+`~/.local/share/dev.modernbyte.protonmail/inbox.json`), и выполняет действия
 через CLI обёртки:
 
 - **Написать** → `proton-mail-web --compose`;
