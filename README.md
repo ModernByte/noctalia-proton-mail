@@ -16,7 +16,7 @@ through the wrapper CLI without requiring an open Proton Mail window.
 | Field | Value |
 | --- | --- |
 | ID | `modernbyte/proton-mail` |
-| Version | `0.2.3` |
+| Version | `0.2.4` |
 | Noctalia API | `plugin_api = 43` |
 | Author | Modern Byte |
 | License | `MIT` |
@@ -37,6 +37,8 @@ through the wrapper CLI without requiring an open Proton Mail window.
 ## Screenshots
 
 Screenshots use demo inbox data.
+
+![Proton Mail for Noctalia social preview](social-preview.jpg)
 
 ![Proton Mail inbox panel](screenshots/panel.png)
 
@@ -79,7 +81,7 @@ Noctalia if it is running. To pin a release:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ModernByte/noctalia-proton-mail/main/install.sh \
-  | VERSION=v0.2.3 bash
+  | VERSION=v0.2.4 bash
 ```
 
 Enable the plugin in `~/.config/noctalia/conf.d/90-plugins.toml` by adding

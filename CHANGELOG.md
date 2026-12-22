@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 — 2026-12-22
+
+### Added
+- add the Noctalia social preview image to the README.
+
 ## 0.2.3 — 2026-12-22
 
 ### Changed
