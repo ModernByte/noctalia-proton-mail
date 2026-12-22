@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-23
+
+### Added
+- translations for all 30 languages supported by Noctalia core, matching the
+  shell's, locale list and filenames (`ar`, `be`, `be-Latn`, `ca`, `cs`, `de`,
+  `en`, `en-GB`, `es`, `fr`, `gl-ES`, `he`, `hu`, `it`, `ja`, `ko`, `ku`, `nl`,
+  `nn`, `pl`, `pt-BR`, `ro`, `ru`, `sv`, `th`, `tr`, `uk-UA`, `vi`, `zh-Hans`,
+  `zh-Hant`).
+
 ## 0.2.4 — 2026-12-22
 
 ### Added

@@ -14,14 +14,42 @@ jobs:
       - name: Validate manifest and translations
         run: |
           python3 - <<'PY'
-          import json, pathlib, tomllib
+          import json, pathlib, re, tomllib
 
           root = pathlib.Path('.')
           manifest = tomllib.loads((root / 'plugin.toml').read_text())
           assert manifest['id'] == 'modernbyte/proton-mail'
           assert manifest['plugin_api'] == 43
-          data = json.loads((root / 'translations/en.json').read_text())
-          assert isinstance(data, dict) and data
+
+          expected = {
+              'ar', 'be', 'be-Latn', 'ca', 'cs', 'de', 'en', 'en-GB', 'es',
+              'fr', 'gl-ES', 'he', 'hu', 'it', 'ja', 'ko', 'ku', 'nl', 'nn',
+              'pl', 'pt-BR', 'ro', 'ru', 'sv', 'th', 'tr', 'uk-UA', 'vi',
+              'zh-Hans', 'zh-Hant',
+          }
+
+          def flat(obj, prefix=''):
+              out = {}
+              for key, value in obj.items():
+                  path = f'{prefix}.{key}' if prefix else key
+                  if isinstance(value, dict):
+                      out.update(flat(value, path))
+                  else:
+                      out[path] = value
+              return out
+
+          files = {p.stem for p in (root / 'translations').glob('*.json')}
+          assert files == expected, f'locale mismatch: {sorted(files ^ expected)}'
+          base = flat(json.loads((root / 'translations/en.json').read_text()))
+          for name in sorted(expected):
+              data = json.loads((root / 'translations' / f'{name}.json').read_text())
+              assert isinstance(data, dict) and data
+              values = flat(data)
+              assert set(values) == set(base), f'{name}: key mismatch'
+              for key, text in values.items():
+                  assert isinstance(text, str) and text.strip(), f'{name}: empty {key}'
+                  assert sorted(re.findall(r'\{[^}]+\}', text)) == sorted(re.findall(r'\{[^}]+\}', base[key])), f'{name}: placeholder mismatch {key}'
+
           for entry in ('service.luau', 'widget.luau', 'panel.luau'):
               assert (root / entry).is_file(), entry
           print('manifest, translations and entries: ok')
