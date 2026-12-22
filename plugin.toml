@@ -1,0 +1,42 @@
+id = "modernbyte/proton-mail"
+name = "Proton Mail"
+version = "0.1.0"
+plugin_api = 43
+author = "Modern Byte"
+license = "MIT"
+icon = "mail"
+description = "Входящие Proton Mail в панели Noctalia: просмотр писем, отметка о прочтении и создание нового письма."
+tags = ["bar", "panel", "service", "productivity", "utility", "email"]
+
+[[setting]]
+key = "binary"
+type = "string"
+default = "proton-mail-web"
+advanced = true
+label_key = "settings.binary.label"
+description_key = "settings.binary.description"
+
+[[service]]
+id = "snapshot"
+entry = "service.luau"
+
+[[widget]]
+id = "mail"
+entry = "widget.luau"
+
+  [[widget.setting]]
+  key = "glyph"
+  type = "glyph"
+  default = "mail"
+  label_key = "settings.glyph.label"
+  description_key = "settings.glyph.description"
+
+[[panel]]
+id = "inbox"
+entry = "panel.luau"
+width = 520
+height = 620
+placement = "attached"
+position = "auto"
+open_near_click = true
+dismiss_on_outside_click = true
