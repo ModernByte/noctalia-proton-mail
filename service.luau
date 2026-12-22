@@ -219,8 +219,12 @@ local function run_cli(args)
 
   local argv = { binary }
   -- setsid -f отвязывает GUI-приложение от сервиса плагина: если Proton Mail
-  -- ещё не запущен, команда не будет ждать его закрытия.
-  if noctalia.commandExists("setsid") then
+  -- ещё не запущен, команда не будет ждать его закрытия. Перенаправляем
+  -- stdio в /dev/null: после выхода setsid родительский процесс Noctalia
+  -- закрывает pipe, и дочерний GUI падал бы при записи в stderr.
+  if noctalia.commandExists("setsid") and noctalia.commandExists("sh") then
+    argv = { "setsid", "-f", "sh", "-c", 'exec "$@" </dev/null >/dev/null 2>&1', "sh", binary }
+  elseif noctalia.commandExists("setsid") then
     argv = { "setsid", "-f", binary }
   end
   for _, arg in ipairs(args) do
