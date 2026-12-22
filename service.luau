@@ -5,7 +5,13 @@
 local PLUGIN_ID = "modernbyte/proton-mail"
 local STATE_KEY = "proton-mail:snapshot"
 local COMMAND_KEY = "proton-mail:command"
-local SNAPSHOT_PATH = noctalia.expandPath("~/.local/share/dev.modernbyte.protonmail/inbox.json")
+local DATA_HOME = noctalia.getenv("XDG_DATA_HOME")
+
+if type(DATA_HOME) ~= "string" or DATA_HOME == "" then
+  DATA_HOME = noctalia.expandPath("~/.local/share")
+end
+
+local SNAPSHOT_PATH = DATA_HOME .. "/dev.modernbyte.protonmail/inbox.json"
 local STALE_AFTER_MS = 180000
 local MAX_MESSAGES = 50
 
