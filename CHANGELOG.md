@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-25
+
+### Added
+- "Mark all as read" button in the inbox panel header (`mark-all-read`
+  command, enabled when there are unread messages); translations for all 30
+  locales.
+
+### Fixed
+- Russian status label for the online state now reads "Подключено".
+
 ## 0.3.0 — 2026-12-23
 
 ### Added
